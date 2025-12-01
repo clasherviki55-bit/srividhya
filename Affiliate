@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop with [Your Wife's Name] – Top Amazon Picks</title>
+  <meta name="description" content="Carefully curated Amazon picks by [Your Wife's Name]. Handpicked best products with honest recommendations." />
+
+  <!-- Open Graph (for sharing) -->
+  <meta property="og:title" content="Shop with [Your Wife's Name]" />
+  <meta property="og:description" content="Curated Amazon finds and deals." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f4f4f5;
+      --text: #111827;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #eff6ff, #f9fafb 55%, #eef2ff);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header / Navbar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bfdbfe, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 18px;
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-text-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav a {
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #f9fafb;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 35px rgba(37, 99, 235, 0.45);
+      background: var(--primary-dark);
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      padding: 6px 12px;
+      font-size: 13px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Hero section */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 26px;
+      align-items: center;
+    }
+
+    .hero-left-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #2563eb, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 34rem;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-trust strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, #eef2ff, #ffffff);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #f9fafb;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .mini-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    .mini-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mini-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .mini-price {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary-dark);
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .mini-btn {
+      margin-top: 8px;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    /* Section wrapper */
+    section {
+      margin-top: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Category chips */
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        border-radius: 20px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-image-wrap {
+      background: #f3f4f6;
+      border-radius: 14px;
+      padding: 10px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+    }
+
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rating {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 11px;
+    }
+
+    .rating span.star {
+      color: #f59e0b;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+
+    .price-main {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .price-strike {
+      font-size: 11px;
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .product-btn {
+      margin-top: 8px;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .product-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* About & newsletter */
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .info-card h3 {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1;
+      min-width: 180px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      border: none;
+      background: #111827;
+      color: #f9fafb;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 16px 0 6px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <div class="brand-text-title">Shop With [Name]</div>
+          <div class="brand-text-subtitle">Curated Amazon Finds</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#trending">Trending</a>
+        <a href="#home">Home Essentials</a>
+        <a href="#electronics">Gadgets</a>
+        <a href="#about">About</a>
+        <button class="btn-primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+          View Today's Picks →
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <div class="hero-left-header">
+            <div class="btn-pill">
+              ✨ Handpicked by [Your Wife's Name]
+            </div>
+            <div class="tag-pill">
+              ✅ Amazon Affiliate Partner
+            </div>
+          </div>
+          <h1 class="hero-title">
+            Discover <span class="highlight">useful products</span> you’ll actually love.
+          </h1>
+          <p class="hero-subtitle">
+            No endless scrolling. Just tried-and-loved recommendations from [Your Wife's Name]. 
+            All links are Amazon affiliate links – you pay the same price, and a small commission supports the content.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+              Browse Featured Deals
+            </button>
+            <button class="btn-pill" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+              👋 Learn how this works
+            </button>
+          </div>
+
+          <div class="hero-trust">
+            <span><strong>100% Amazon checkout</strong> – secure & trusted</span>
+            <span>⏱ Updated regularly with new finds</span>
+          </div>
+        </div>
+
+        <!-- Right: mini featured products -->
+        <div class="hero-right">
+          <div class="hero-right-badge">
+            🔍 Today’s handpicked picks
+          </div>
+          <div class="hero-products-grid">
+            <!-- Mini Card 1 -->
+            <article class="mini-card">
+              <div>
+                <div class="mini-card-title">Cozy Home LED String Lights</div>
+                <p style="font-size:11px; color:var(--muted);">
+                  Add warm ambience to your living room or bedroom in minutes.
+                </p>
+              </div>
+              <div class="mini-card-meta">
+                <div>
+                  <div class="mini-price">₹799</div>
+                  <div style="font-size:10px; color:#9ca3af;">Bestseller · 10k+ ratings</div>
+                </div>
+                <button class="mini-btn" onclick="openAffLink('AFFILIATE_LINK_1')">
+                  View on Amazon
+                </button>
+              </div>
+            </article>
+
+            <!-- Mini Card 2 -->
+            <article class="mini-card">
+              <div>
+                <div class="mini-card-title">Non-stick Kadai + Lid</div>
+                <p style="font-size:11px; color:var(--muted);">
+                  Perfect for everyday South Indian cooking and curries.
+                </p>
+              </div>
+              <div class="mini-card-meta">
+                <div>
+                  <div class="mini-price">₹1,299</div>
+                  <div style="font-size:10px; color:#9ca3af;">Great for gifting</div>
+                </div>
+                <button class="mini-btn" onclick="openAffLink('AFFILIATE_LINK_2')">
+                  View on Amazon
+                </button>
+              </div>
+            </article>
+
+            <!-- Mini Card 3 -->
+            <article class="mini-card">
+              <div>
+                <div class="mini-card-title">Desk Phone Stand</div>
+                <p style="font-size:11px; color:var(--muted);">
+                  Ideal for video calls, binge-watching & recipes in the kitchen.
+                </p>
+              </div>
+              <div class="mini-card-meta">
+                <div>
+                  <div class="mini-price">₹499</div>
+                  <div style="font-size:10px; color:#9ca3af;">Adjustable · Compact</div>
+                </div>
+                <button class="mini-btn" onclick="openAffLink('AFFILIATE_LINK_3')">
+                  View on Amazon
+                </button>
+              </div>
+            </article>
+
+            <!-- Mini Card 4 -->
+            <article class="mini-card">
+              <div>
+                <div class="mini-card-title">Cable Organizer Box</div>
+                <p style="font-size:11px; color:var(--muted);">
+                  Hide messy wires & chargers and keep your table neat.
+                </p>
+              </div>
+              <div class="mini-card-meta">
+                <div>
+                  <div class="mini-price">₹899</div>
+                  <div style="font-size:10px; color:#9ca3af;">Neat & safe</div>
+                </div>
+                <button class="mini-btn" onclick="openAffLink('AFFILIATE_LINK_4')">
+                  View on Amazon
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending section -->
+      <section id="trending">
+        <div class="section-header">
+          <div>
+            <h2>Trending Picks 🔥</h2>
+            <p>Most loved items by the community this month.</p>
+          </div>
+          <a href="#top" style="font-size:12px;">Back to top ↑</a>
+        </div>
+
+        <div class="category-chips">
+          <button class="chip active">All</button>
+          <button class="chip">Home & Kitchen</button>
+          <button class="chip">Gadgets</button>
+          <button class="chip">Self-care</button>
+          <button class="chip">Kids</button>
+        </div>
+
+        <div class="product-grid">
+          <!-- Product 1 -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <!-- Replace with product image URL if you like -->
+              <span style="font-size:11px; color:var(--muted); text-align:center;">
+                Image: Milk Frother / Coffee Beater
+              </span>
+            </div>
+            <h3 class="product-title">Electric Milk Frother for Coffee</h3>
+            <div class="product-meta-row">
+              <div class="rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#d1d5db;">★</span>
+                <span>(7,842)</span>
+              </div>
+              <span>Home & Kitchen</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-main">₹699</div>
+                <div class="price-strike">₹1,199</div>
+              </div>
+              <span style="font-size:11px; color:#16a34a;">42% off</span>
+            </div>
+            <button class="product-btn" onclick="openAffLink('AFFILIATE_LINK_5')">
+              View on Amazon →
+            </button>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span style="font-size:11px; color:var(--muted); text-align:center;">
+                Image: Bluetooth Earbuds
+              </span>
+            </div>
+            <h3 class="product-title">Noise Cancelling Bluetooth Earbuds</h3>
+            <div class="product-meta-row">
+              <div class="rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                <span>(15,213)</span>
+              </div>
+              <span>Electronics</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-main">₹1,999</div>
+                <div class="price-strike">₹3,499</div>
+              </div>
+              <span style="font-size:11px; color:#16a34a;">43% off</span>
+            </div>
+            <button class="product-btn" onclick="openAffLink('AFFILIATE_LINK_6')">
+              View on Amazon →
+            </button>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span style="font-size:11px; color:var(--muted); text-align:center;">
+                Image: Planner / Notebook set
+              </span>
+            </div>
+            <h3 class="product-title">Undated Daily Planner & Notebook Set</h3>
+            <div class="product-meta-row">
+              <div class="rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#d1d5db;">★</span>
+                <span>(3,541)</span>
+              </div>
+              <span>Self-care</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-main">₹549</div>
+                <div class="price-strike">₹799</div>
+              </div>
+              <span style="font-size:11px; color:#16a34a;">31% off</span>
+            </div>
+            <button class="product-btn" onclick="openAffLink('AFFILIATE_LINK_7')">
+              View on Amazon →
+            </button>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span style="font-size:11px; color:var(--muted); text-align:center;">
+                Image: Kids Water Bottle
+              </span>
+            </div>
+            <h3 class="product-title">Stainless Steel Kids Water Bottle (Leak-proof)</h3>
+            <div class="product-meta-row">
+              <div class="rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                <span>(9,033)</span>
+              </div>
+              <span>Kids</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-main">₹799</div>
+                <div class="price-strike">₹1,199</div>
+              </div>
+              <span style="font-size:11px; color:#16a34a;">33% off</span>
+            </div>
+            <button class="product-btn" onclick="openAffLink('AFFILIATE_LINK_8')">
+              View on Amazon →
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Home essentials section -->
+      <section id="home">
+        <div class="section-header">
+          <div>
+            <h2>Home & Kitchen Essentials 🏡</h2>
+            <p>Simple upgrades that make daily life easier.</p>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <!-- Duplicate structure and add more products as needed -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span style="font-size:11px; color:var(--muted); text-align:center;">
+                Image: Storage Containers Set
+              </span>
+            </div>
+            <h3 class="product-title">Airtight Storage Container Set (Set of 6)</h3>
+            <div class="product-meta-row">
+              <div class="rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#d1d5db;">★</span>
+                <span>(12,410)</span>
+              </div>
+              <span>Kitchen</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-main">₹1,299</div>
+                <div class="price-strike">₹1,899</div>
+              </div>
+              <span style="font-size:11px; color:#16a34a;">32% off</span>
+            </div>
+            <button class="product-btn" onclick="openAffLink('AFFILIATE_LINK_9')">
+              View on Amazon →
+            </button>
+          </article>
+
+          <!-- Add more cards similarly... -->
+        </div>
+      </section>
+
+      <!-- About & newsletter / disclaimer -->
+      <section id="about">
+        <div class="section-header">
+          <div>
+            <h2>About This Page ℹ️</h2>
+            <p>Transparent, simple and honest recommendations.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Hi, I’m [Your Wife's Name] 👋</h3>
+            <p>
+              I love discovering useful, budget-friendly products that truly make daily life easier – especially for 
+              busy families and working professionals. Instead of you spending hours browsing and reading mixed reviews,
+              I shortlist items that offer real value for money.
+            </p>
+            <p style="margin-top:8px;">
+              When you click a product link here, you’ll be taken to Amazon India’s website to complete the purchase.
+              As an Amazon Associate, I earn from qualifying purchases – at no extra cost to you. That small commission
+              helps me keep this page updated with fresh finds.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Stay updated with new finds 💌</h3>
+            <p>
+              Want an occasional email when I add great new Amazon finds, deals or gift ideas? 
+              Enter your email below.
+            </p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('This is a demo. Connect it to your email tool.');">
+              <input type="email" placeholder="you@example.com" required />
+              <button type="submit">Notify me</button>
+            </form>
+            <p style="margin-top:6px; font-size:11px;">
+              You can use free tools like Mailchimp, Brevo, etc. to manage your newsletter.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <span>
+        © <span id="year"></span> Shop With [Name]. All rights reserved.
+      </span>
+      <span>
+        Amazon Affiliate Disclaimer: As an Amazon Associate I earn from qualifying purchases.
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Helper: open Amazon affiliate links
+    function openAffLink(id) {
+      // TODO: Replace the mapping below with your real Amazon affiliate URLs.
+      // Example: "https://www.amazon.in/dp/PRODUCT_CODE/?tag=yourtag-21"
+      const links = {
+        AFFILIATE_LINK_1: "https://www.amazon.in/your-affiliate-link-1",
+        AFFILIATE_LINK_2: "https://www.amazon.in/your-affiliate-link-2",
+        AFFILIATE_LINK_3: "https://www.amazon.in/your-affiliate-link-3",
+        AFFILIATE_LINK_4: "https://www.amazon.in/your-affiliate-link-4",
+        AFFILIATE_LINK_5: "https://www.amazon.in/your-affiliate-link-5",
+        AFFILIATE_LINK_6: "https://www.amazon.in/your-affiliate-link-6",
+        AFFILIATE_LINK_7: "https://www.amazon.in/your-affiliate-link-7",
+        AFFILIATE_LINK_8: "https://www.amazon.in/your-affiliate-link-8",
+        AFFILIATE_LINK_9: "https://www.amazon.in/your-affiliate-link-9"
+      };
+
+      const url = links[id];
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        alert("Affiliate link not configured yet. Please update the code.");
+      }
+    }
+  </script>
+</body>
+</html>
